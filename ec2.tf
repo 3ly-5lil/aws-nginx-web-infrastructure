@@ -1,6 +1,6 @@
 resource "aws_instance" "proj-nginx" {
-  ami                         = "ami-0ec10929233384c7f"
-  instance_type               = "t2.micro"
+  ami                        = var.ami_id
+  instance_type               = var.instance_type
   subnet_id                   = aws_subnet.proj-public.id
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.proj-web-server-sg.id]
@@ -13,13 +13,7 @@ resource "aws_instance" "proj-nginx" {
 
   }
 
-  user_data = <<-EOF
-              #!/bin/bash
-              sudo apt update -y
-              sudo apt install nginx -y
-              sudo systemctl start nginx
-              sudo systemctl enable nginx
-              EOF
+  user_data = file("user_data.sh")
 }
 
 output "web_server_public_ip" {
