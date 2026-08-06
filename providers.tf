@@ -10,11 +10,10 @@ terraform {
 
   backend "s3" {
     encrypt = true
-    region  = "us-east-1"
     bucket  = "terraform-proj-backend-bucket"
   }
 }
 
 provider "aws" {
-  region = "us-east-1"
+  region = var.region
 }
